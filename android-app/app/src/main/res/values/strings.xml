@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">PS3 DualShock 3</string>
+    <string name="mode_spp">PC Bridge (SPP)</string>
+    <string name="mode_hid">BT HID Gamepad</string>
+    <string name="connect">Connect</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="disconnected">Disconnected</string>
+    <string name="connecting">Connecting…</string>
+    <string name="gyro_off">Gyro: OFF</string>
+    <string name="gyro_on">Gyro: ON</string>
+    <string name="hud_on">HUD: ON</string>
+    <string name="hud_off">HUD: OFF</string>
+</resources>

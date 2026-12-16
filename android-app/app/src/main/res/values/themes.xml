@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.PS3DualShock" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/ps_bg_dark</item>
+        <item name="android:statusBarColor">@color/ps_bg_dark</item>
+        <item name="android:navigationBarColor">@color/ps_bg_dark</item>
+        <item name="colorPrimary">@color/ps_accent_blue</item>
+        <item name="colorSecondary">@color/ps_accent_cyan</item>
+    </style>
+</resources>

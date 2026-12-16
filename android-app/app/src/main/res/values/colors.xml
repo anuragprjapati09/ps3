@@ -1,0 +1,12 @@
+<resources>
+    <color name="ps_bg_dark">#0A0D14</color>
+    <color name="ps_surface">#141A26</color>
+    <color name="ps_accent_blue">#3B82F6</color>
+    <color name="ps_accent_cyan">#22D3EE</color>
+    <color name="ps_text_primary">#F1F5F9</color>
+    <color name="ps_text_muted">#94A3B8</color>
+    <color name="ps_cross_blue">#4DA6FF</color>
+    <color name="ps_circle_red">#FF4D6D</color>
+    <color name="ps_square_pink">#E066FF</color>
+    <color name="ps_triangle_green">#2EE6A6</color>
+</resources>

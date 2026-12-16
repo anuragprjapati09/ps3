@@ -1,0 +1,2 @@
+# Virtual Xbox 360 / DualShock 4 gamepad driver wrapper (optional if using Keyboard+Mouse mode)
+vgamepad>=0.1.0
