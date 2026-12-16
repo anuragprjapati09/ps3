@@ -42,7 +42,7 @@ jobs:
 
       - name: Run Android Unit Tests & Assemble Debug APK
         working-directory: android-app
-        run: gradle testDebugUnitTest assembleDebug --no-daemon
+        run: gradle testDebugUnitTest assembleDebug --no-daemon --stacktrace
 
       - name: Upload PS3 DualShock 3 APK
         uses: actions/upload-artifact@v4

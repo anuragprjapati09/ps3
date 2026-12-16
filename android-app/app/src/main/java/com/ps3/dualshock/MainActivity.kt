@@ -284,7 +284,7 @@ class MainActivity : AppCompatActivity(), TransportListener, SensorEventListener
 
         val currentGyroProg = (gyroSensitivity * 10).toInt().coerceIn(5, 30)
         seekGyro.progress = currentGyroProg
-        tvGyro.text = String.format("Gyro Steering Sensitivity: %.1fx", gyroSensitivity)
+        tvGyro.text = String.format(java.util.Locale.US, "Gyro Steering Sensitivity: %.1fx", gyroSensitivity)
 
         cbHaptics.isChecked = hapticsEnabled
         cbInvertRightY.isChecked = binding.controllerView.invertRightY
@@ -302,7 +302,7 @@ class MainActivity : AppCompatActivity(), TransportListener, SensorEventListener
             override fun onProgressChanged(sb: SeekBar?, progress: Int, fromUser: Boolean) {
                 val sens = progress.coerceAtLeast(5) / 10f
                 gyroSensitivity = sens
-                tvGyro.text = String.format("Gyro Steering Sensitivity: %.1fx", sens)
+                tvGyro.text = String.format(java.util.Locale.US, "Gyro Steering Sensitivity: %.1fx", sens)
             }
             override fun onStartTrackingTouch(sb: SeekBar?) = Unit
             override fun onStopTrackingTouch(sb: SeekBar?) = Unit

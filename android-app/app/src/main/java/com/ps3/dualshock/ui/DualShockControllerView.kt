@@ -545,6 +545,7 @@ class DualShockControllerView @JvmOverloads constructor(
 
         hudTextPaint.color = Color.parseColor("#38BDF8")
         val stickLine = String.format(
+            java.util.Locale.US,
             "LX:%+.2f LY:%+.2f  RX:%+.2f RY:%+.2f",
             currentState.leftStickX,
             currentState.leftStickY,
@@ -554,7 +555,7 @@ class DualShockControllerView @JvmOverloads constructor(
         canvas.drawText(stickLine, padX, hudRect.top + unit * 0.90f, hudTextPaint)
 
         hudTextPaint.color = Color.parseColor("#2EE6A6")
-        val trigLine = String.format("TRIG L2:%03d/255   R2:%03d/255", currentState.l2Trigger, currentState.r2Trigger)
+        val trigLine = String.format(java.util.Locale.US, "TRIG L2:%03d/255   R2:%03d/255", currentState.l2Trigger, currentState.r2Trigger)
         canvas.drawText(trigLine, padX, hudRect.top + unit * 1.36f, hudTextPaint)
     }
 

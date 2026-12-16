@@ -8,8 +8,11 @@ import com.ps3.dualshock.model.ControllerState
 import java.io.IOException
 import java.io.OutputStream
 import java.util.UUID
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
+import java.util.concurrent.locks.ReentrantLock
+import kotlin.concurrent.withLock
 
 /**
  * Connects over Bluetooth Classic RFCOMM (SPP) to the PS3 PC Receiver running on the laptop.
@@ -28,7 +31,8 @@ class SppBluetoothTransport(
 
     private val running = AtomicBoolean(false)
     private val latestState = AtomicReference(ControllerState())
-    private val stateSignal = Object()
+    private val stateLock = ReentrantLock()
+    private val stateChanged = stateLock.newCondition()
 
     private var socket: BluetoothSocket? = null
     private var workerThread: Thread? = null
@@ -80,15 +84,15 @@ class SppBluetoothTransport(
 
     override fun sendState(state: ControllerState) {
         latestState.set(state)
-        synchronized(stateSignal) {
-            stateSignal.notifyAll()
+        stateLock.withLock {
+            stateChanged.signalAll()
         }
     }
 
     override fun disconnect() {
         running.set(false)
-        synchronized(stateSignal) {
-            stateSignal.notifyAll()
+        stateLock.withLock {
+            stateChanged.signalAll()
         }
         closeQuietly(socket)
         socket = null
@@ -118,9 +122,9 @@ class SppBluetoothTransport(
                 lastSendTimeMs = now
             }
 
-            synchronized(stateSignal) {
+            stateLock.withLock {
                 if (running.get() && latestState.get() == lastSentState) {
-                    stateSignal.wait(KEEPALIVE_MS)
+                    stateChanged.await(KEEPALIVE_MS, TimeUnit.MILLISECONDS)
                 }
             }
         }
@@ -130,7 +134,6 @@ class SppBluetoothTransport(
         readerThread = Thread({
             try {
                 val input = sock.inputStream
-                val buf = ByteArray(3)
                 while (running.get()) {
                     val b0 = input.read()
                     if (b0 == -1) break
@@ -150,7 +153,7 @@ class SppBluetoothTransport(
                         "Connection closed by PC"
                     )
                     running.set(false)
-                    synchronized(stateSignal) { stateSignal.notifyAll() }
+                    stateLock.withLock { stateChanged.signalAll() }
                 }
             }
         }, "ps3-spp-reader").apply {
