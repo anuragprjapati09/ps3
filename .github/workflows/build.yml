@@ -53,22 +53,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python3 -c '
-          import json, os, urllib.request
-          log = open("/tmp/gradle.log").read()[-3500:]
-          data = json.dumps({"body": "```text\n" + log + "\n```"}).encode()
-          req = urllib.request.Request(
-              "https://api.github.com/repos/${{ github.repository }}/commits/${{ github.sha }}/comments",
-              data=data,
-              headers={
-                  "Authorization": f"Bearer {os.environ[\"GH_TOKEN\"]}",
-                  "Accept": "application/vnd.github+json",
-                  "User-Agent": "ps3-ci-diagnostic",
-                  "Content-Type": "application/json",
-              }
-          )
-          urllib.request.urlopen(req)
-          '
+          TAIL_LOG=$(tail -c 3500 /tmp/gradle.log)
+          gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/comments" -f body="$TAIL_LOG"
 
       - name: Upload PS3 DualShock 3 APK
         uses: actions/upload-artifact@v4
