@@ -93,7 +93,7 @@ class HidBluetoothTransport(
                     "PS3 DualShock 3",
                     "Wireless Android DualShock 3 Gamepad",
                     "PS3Controller",
-                    BluetoothHidDevice.SUBCLASS1_GAMEPAD,
+                    BluetoothHidDevice.SUBCLASS2_GAMEPAD,
                     HidDescriptor.GAMEPAD_DESCRIPTOR
                 )
                 proxy.registerApp(sdp, null, null, executor, hidCallback)
